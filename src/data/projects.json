@@ -1,6 +1,25 @@
 {
   "projects": [
     {
+      "id": "jellyfin-doomsday",
+      "title": "Doomsday",
+      "description": "A Jellyfin plugin that turns franchise watch orders into road maps: the MCU, Star Wars, Star Trek, Middle-earth and more. Pick release order, story order or a fan favourite, see who debuts where, and turn any route into a playlist.",
+      "image": "",
+      "featured": true,
+      "spotlight": true,
+      "category": "big",
+      "technologies": {
+        "languages": ["C#", "TypeScript"],
+        "frameworks": [".NET", "Svelte"],
+        "libraries": ["Jellyfin", "TMDB"]
+      },
+      "tags": ["Jellyfin", "Plugin", "Self-Hosted", "Web App"],
+      "links": {
+        "github": "https://github.com/tjklint/jellyfin-doomsday",
+        "demo": "https://tjklint.com/jellyfin-doomsday/"
+      }
+    },
+    {
       "id": "pathfinder",
       "title": "Pathfinder",
       "description": "An AI-driven 3D platform for career exploration that uses NPCs to share real-world advice, giving users interactive recommendations and insights mapped in real time.",

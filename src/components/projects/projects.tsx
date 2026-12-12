@@ -1,6 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { FaGithub, FaGlobe, FaSearch } from 'react-icons/fa';
 import './projects.scss';
+// @ts-ignore
+import Spotlight from './spotlight.tsx';
 
 // Importing assets for project GIFs
 import investSmartGif from '../../assets/projects/InvestSmart.gif';
@@ -23,6 +25,7 @@ interface Project {
   description: string;
   image: string;
   featured: boolean;
+  spotlight?: boolean;
   category: 'big' | 'small';
   technologies: {
     languages: string[];
@@ -104,8 +107,9 @@ const Projects: React.FC = () => {
     return filtered;
   }, [searchTerm, selectedTag, showAll]);
 
-  const bigProjects = filteredProjects.filter(project => project.category === 'big');
-  const smallProjects = filteredProjects.filter(project => project.category === 'small');
+  const spotlightProjects = filteredProjects.filter(project => project.spotlight);
+  const bigProjects = filteredProjects.filter(project => !project.spotlight && project.category === 'big');
+  const smallProjects = filteredProjects.filter(project => !project.spotlight && project.category === 'small');
 
   const renderTechnologies = (technologies: Project['technologies'], isSmall: boolean = false) => {
     const allTech = [
@@ -223,6 +227,10 @@ const Projects: React.FC = () => {
           </div>
         ) : (
           <>
+            {spotlightProjects.map(project => (
+              <Spotlight key={project.id} project={project} />
+            ))}
+
             {bigProjects.length > 0 && (
               <div className="big-projects-container">
                 {bigProjects.map(project => renderProject(project, false))}
